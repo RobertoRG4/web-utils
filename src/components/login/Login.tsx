@@ -1,11 +1,21 @@
 "use client";
 import { Form, Input, Button, Link } from "@heroui/react";
+import { redirect, useRouter } from "next/navigation";
 
 const Login = () => {
+  const router = useRouter();
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    router.push(`/dashboard`);
+  };
   return (
     <div className="w-screen h-screen flex justify-center items-center flex-col">
       <h1 className="font-bold text-2xl pb-10">Inicio de sesion</h1>
-      <Form className="w-full max-w-lg flex flex-col gap-10">
+      <Form
+        className="w-full max-w-lg flex flex-col gap-10"
+        onSubmit={handleSubmit}
+      >
         <Input
           isRequired
           errorMessage="Please enter a valid username"
@@ -28,7 +38,10 @@ const Login = () => {
           size="md"
         />
         <div className="flex justify-end gap-2 w-full">
-          <Link color="primary" href="/changePassword">
+          <Link
+            color="primary"
+            href={`/${process.env.NEXT_PUBLIC_APP_NAME}/changePassword`}
+          >
             Cambio de contrasena
           </Link>
         </div>
